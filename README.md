@@ -1,87 +1,63 @@
-# React/NextJS Audio Player
+# @madzadev/audio-player
 
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/madzadev/audio-player/graphs/commit-activity)
-[![GitHub issues](https://img.shields.io/github/issues/madzadev/audio-player)](https://github.com/madzadev/audio-player/issues/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
-[![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://choosealicense.com/licenses/mit/)
+A lightweight, customizable React audio player component with playlist, tags filter, search, playback controls, and theming. Works in React and Next.js apps; includes a source-playground in `example/` and a published `dist` package.
 
-![Player Preview](https://i.imgur.com/qVX68ve.gif)
+![Audio Player Demo](https://i.imgur.com/qVX68ve.gif)
 
-### Demo: [https://audioplayer.madza.dev](https://audioplayer.madza.dev)
+## ✅ Live demo
 
----
+- https://audioplayer.madza.dev
 
-## Requirements
+## 🚀 Requirements
 
-Node.js 18.x / 20+ is required.
+- Node.js 18+ (engines field requires >=18)
+- React 18+
+- Vite 5+ (for local dev `npm run dev`)
 
-Tested on React 18.2.0 and NextJS 14.1.0.
+## 📦 Install
 
-## Installation
-
-```javascript
- npm install @madzadev/audio-player
+```bash
+npm install @madzadev/audio-player
+# or
+yarn add @madzadev/audio-player
 ```
 
-## Usage
+## 🧪 Quick usage
 
-```javascript
+```jsx
+import React from "react";
 import Player from "@madzadev/audio-player";
 import "@madzadev/audio-player/dist/index.css";
-```
 
-```javascript
 const tracks = [
-  {
-    url: "https://audioplayer.madza.dev/Madza-Chords_of_Life.mp3",
-    title: "Madza - Chords of Life",
-    tags: ["house"],
-  },
-  {
-    url: "https://audioplayer.madza.dev/Madza-Late_Night_Drive.mp3",
-    title: "Madza - Late Night Drive",
-    tags: ["dnb"],
-  },
-  {
-    url: "https://audioplayer.madza.dev/Madza-Persistence.mp3",
-    title: "Madza - Persistence",
-    tags: ["dubstep"],
-  },
+  { url: "https://audioplayer.madza.dev/Madza-Chords_of_Life.mp3", title: "Madza - Chords of Life", tags: ["house"] },
+  { url: "https://audioplayer.madza.dev/Madza-Late_Night_Drive.mp3", title: "Madza - Late Night Drive", tags: ["dnb"] },
+  { url: "https://audioplayer.madza.dev/Madza-Persistence.mp3", title: "Madza - Persistence", tags: ["dubstep"] },
 ];
+
+const App = () => <Player trackList={tracks} />;
+
+export default App;
 ```
 
-```javascript
-<Player trackList={tracks} />
-```
+## ⚙️ Component props
 
-The only mandatory prop is `trackList` for audio source.
+- `trackList` (array, required)
+  - `url`: string (required)
+  - `title`: string (required)
+  - `tags`: string[] (required)
+- `includeTags` (boolean, default: `true`)
+- `includeSearch` (boolean, default: `true`)
+- `showPlaylist` (boolean, default: `true`)
+- `sortTracks` (boolean, default: `true`)
+- `autoPlayNextTrack` (boolean, default: `true`)
+- `customColorScheme` (object, default: `{}`)
 
-It requires to pass in an array consisting of objects with `url`, `title` and `tags` keys.
+## 🎨 Custom color scheme
 
-## Options
+The player uses CSS variables defined in `src/index.css`. You can override them by passing `customColorScheme`:
 
-There are multiple optional props you can use to configure the player.
-
-The default values of them are displayed below.
-
-```javascript
-<Player
-  trackList={tracks}
-  includeTags={true}
-  includeSearch={true}
-  showPlaylist={true}
-  sortTracks={true}
-  autoPlayNextTrack={true}
-/>
-```
-
-## Color schemes
-
-You can customize the design of the player by editing the `colors` object below.
-
-Include only those properties, that you want to customize.
-
-```javascript
+```js
 const colors = {
   tagsBackground: "#3e32e4",
   tagsText: "#ffffff",
@@ -105,14 +81,55 @@ const colors = {
   playlistBackgroundHoverActive: "#18191f",
   playlistTextHoverActive: "#ffffff",
 };
-```
 
-```javascript
 <Player trackList={tracks} customColorScheme={colors} />
 ```
 
-## Final notes
+## 🧠 Behavior notes
 
-The audio files can be stored and accessed both locally in your project via file path (e.g., `public/yourtrack.mp3`) or using external host and providing direct URL to the source (e.g., `https://website.com/yourtrack.mp3`).
+- `loop` toggles re-play of current track.
+- `shuffle` randomizes next order through playlist.
+- `filter` and query combine; only visible playlist items are used for `previous` / `next`.
+- `progress` slider updates `currentTime`; seeks only into buffered ranges.
+- `autoPlayNextTrack` controls if next starts automatically after track end.
 
-This project is under MIT license, so be free to check it out and contribute!
+## 🏗️ Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## 📦 Build and preview
+
+```bash
+npm run build
+npm run preview
+```
+
+## 🧹 Lint
+
+```bash
+npm run lint
+```
+
+## 📄 Package info
+
+- `main`: `./dist/audio-player.umd.cjs`
+- `module`: `./dist/audio-player.js`
+- `exports` includes `./dist/index.css` mapped to `./dist/style.css`
+
+## 🧩 Example folder
+
+Use `example/` as a practical React demo with the same player.
+
+## 🛡️ License
+
+MIT
+
+---
+
+Maintained by Madza (hi@madza.dev). GitHub: https://github.com/madzadev/audio-player
+
